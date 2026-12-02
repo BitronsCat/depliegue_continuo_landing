@@ -7,11 +7,27 @@ services:
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |
-        set -e
+        set -ex
+
+        echo "Comprobando versión de Git..."
+        git --version
+
+        echo "Clonando repositorio..."
         rm -rf /tmp/repo
-        git clone --depth 1 https://github.com/BitronsCat/depliegue_continuo_landing /tmp/repo
+
+        git clone --depth 1 \
+          https://github.com/BitronsCat/depliegue_continuo_landing.git \
+          /tmp/repo
+
+        echo "Comprobando carpeta src..."
+        ls -la /tmp/repo/src
+
+        echo "Preparando archivos web..."
+        mkdir -p /site
         find /site -mindepth 1 -delete
         cp -r /tmp/repo/src/. /site/
+
+        echo "Sincronización completada correctamente."
     volumes:
       - site:/site
 
